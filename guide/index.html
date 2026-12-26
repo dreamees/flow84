@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Flow Control · 使用与更新说明</title>
+<link rel="icon" href="../favicon.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5f2;color:#252724;font:16px/1.78 "Segoe UI","Microsoft YaHei",sans-serif}header{background:#252624;color:#fff}main,header div{max-width:960px;margin:auto;padding:28px clamp(18px,5vw,58px)}a{color:#a63812;text-underline-offset:4px}header a{color:#ffc0a9}h1,h2{line-height:1.35;letter-spacing:-.02em}h1{font-size:clamp(27px,4vw,40px)}h2{font-size:23px;margin-top:0}header p{color:#deded9}nav{display:flex;flex-wrap:wrap;gap:9px 22px}section{padding:34px 0;border-bottom:1px solid #d4d6cf}section:first-child{padding-top:8px}img{display:block;width:100%;height:auto;border:1px solid #d4d6cf;border-radius:10px}figure{margin:22px 0 0}figcaption,small{font-size:14px;color:#596158}code,kbd{font-family:Consolas,monospace;font-size:.93em;background:#e5e6df;border-radius:4px;padding:1px 4px;overflow-wrap:anywhere}ol,ul{padding-left:22px}li{margin:.5em 0}strong{font-weight:650}.tip{background:#ffebe1;padding:12px 16px;border-left:3px solid #e8693c}p{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<header><div>
+<a href="../">← 返回 Flow Control</a>
+<h1>Flow Lite 84 使用与更新说明</h1>
+<p>非官方配置工具 · 桌面版 Chrome / Edge · 所有插图均由模拟器生成</p>
+<nav><a href="#connect">连接</a><a href="#map">改键</a><a href="#apps">Chrome 快速入门</a><a href="#light">灯光</a><a href="#restore">备份与恢复</a><a href="#privacy">隐私</a><a href="#updates">更新</a></nav>
+</div></header>
+<main>
+<section id="connect">
+<h2>01　选择连接方式</h2>
+<p class="tip">第一次使用建议先进入<a href="../?simulate=receiver">接收器模拟器</a>。连接真机前请核对网页地址，并阅读<a href="#privacy">同域权限说明</a>。请保持键盘唤醒，一次只用一个配置工具。</p>
+<ul>
+<li><strong>2.4 GHz 接收器</strong>　点“连接键盘”，在授权框选 <code>2.4G Wireless Receiver</code>。若已授权多台设备，可在连接方式中指定接收器。点“刷新状态”重新读取，展开“详情与键位”查看电量、系统和灯效。在线 v1.66 可按系统和层级读取 84 键及锁定设置。结果只供查看，草稿独立保留。</li>
+<li><strong>USB 有线</strong>　使用数据线，选择 <code>Air84@Lofree</code>。仅核验通过的有线 v1.66 开放手动写入与可选实时应用。保存原始配置后再动手。</li>
+<li><strong>蓝牙</strong>　可离线编辑或使用<a href="../?simulate=bluetooth">蓝牙模拟器</a>。当前没有真机蓝牙读写功能。</li>
+</ul>
+<p>若未选中设备，可重新打开授权框，核对浏览器站点权限及连接方式。若报告异常、读取超时或未报告在线，请停止其他配置工具、唤醒键盘，再手动刷新。页面拒绝在嵌套窗口中运行。</p>
+<figure><a href="./receiver.png"><img src="./receiver.png" alt="模拟接收器展开状态、读取键位和设置"></a><figcaption>插图中的模拟值仅用于演示。点图可放大。</figcaption></figure>
+</section>
+<section id="map">
+<h2>02　用双键盘分配快捷键</h2>
+<p>选择 Windows 基础层，在实体键盘点 F8，选“左 Ctrl”，再点“从目标键盘选取”，在右侧点击 L。确认显示 <kbd>左 Ctrl + L</kbd> 后按“分配快捷键”。普通改键直接选目标键即可。组合冲突会提示，受限系统组合无法分配。可撤销、还原单键或导出 JSON。</p>
+<p>“按键测试”只在测试区聚焦时计数，移开焦点暂停，离开页签清空。同一按键松开后再次按下，两次按下相距不超过 50 毫秒记作快速连击，长按重复另计。系统拦截的按键、Fn 和部分音量事件可能无法观测，浏览器无法识别滚轮来源。请勿输入密码。</p>
+<figure><a href="./shortcuts.png"><img loading="lazy" src="./shortcuts.png" alt="目标键盘选键和快捷键预览"></a></figure>
+</section>
+<section id="apps">
+<h2>03　让 Chrome 和 VS Code 使用不同快捷键</h2>
+<p>需要 Windows 与 PowerShell 7.4 或更高版本。助手只在主动启动后工作，影响同机所有键盘。请让 F 键继续输出原始功能键，不要将应用规则写入键盘。</p>
+<ol>
+<li>打开<a href="../">普通页面</a>的“配置库”，选择“添加 Chrome、Edge 和 VS Code 示例”。确认 Chrome 和 Edge 的 F8 为 Ctrl+L，VS Code 的 F8 为 Ctrl+P，再点“导出助手规则”。模拟器导出的文件只供自测。</li>
+<li><a href="../downloads/flow84-windows.zip" download>下载 Windows 助手</a>并完整解压。把导出的 JSON 拖到 <code>Test-FlowAppRules.cmd</code>，确认出现 <code>SELF_TEST_PASS</code>。</li>
+<li>双击 <code>Start-FlowAppRules.cmd</code> 选择常规规则文件。切至 Chrome，等待约四分之一秒后按 F8 应聚焦地址栏。切至 VS Code 后按 F8 应打开快速查找。切至未绑定应用会释放规则。无需让网页保持前台。</li>
+<li>助手显示 MATCHED 代表规则生效，STANDBY 代表等待匹配。遇热键冲突或发送失败会停止。返回助手窗口按 Ctrl+C 或关闭窗口即可退出。修改规则后需重新导出并重启助手。</li>
+</ol>
+<p>自建方案时，在 Windows 基础层设置 F1–F11，目标为 Ctrl 或 Ctrl+Shift 加字母或数字，排除 Q、W。保存命名方案后输入 <code>chrome.exe</code> 等进程名并关联。逐条查看不支持的映射，确认后再导出。规则文件只含进程名和支持的快捷键，不含窗口标题。助手按进程名称匹配，同名程序都可能触发。</p>
+<figure><a href="./profiles.png"><img loading="lazy" src="./profiles.png" alt="配置库内的三种应用示例"></a></figure>
+</section>
+<section id="light">
+<h2>04　区分灯光实测与草稿</h2>
+<p>接收器连接后，灯光页默认按最近的实测参数模拟白光。刷新会更新快照。参数缺失时明确显示不可用。切到“草稿预览”可独立编辑，也可试用只在网页播放的动画。逐键可视化只表示网页效果。</p>
+<p>2.4 GHz 真机始终只读。一次受控亮度实验中，写入后的首次查询发生应答错位。重新核对设备与目标值后恢复原值并连续两次读回确认，结果记为 <code>FAILED_RESTORED</code>。模拟器提供首读异常、只读核查和还原演练，不能用于真实设备。</p>
+<figure><a href="./lighting.png"><img loading="lazy" src="./lighting.png" alt="模拟接收器按快照显示涟漪参数"></a></figure>
+</section>
+<section id="restore">
+<h2>05　先备份，后写入</h2>
+<p>有线连接后先从“文件 → 导出”保存原始配置。导入或恢复备份只载入草稿。核对布局和差异后再点“全部应用”。实时应用默认关闭，开启后普通改键和支持的背光编辑会自动写入闪存。宏、组合快捷键和设备项需要手动检查。写中断开或回读失败时可能已部分生效，请重连读取后再判断，勿重复盲写。</p>
+<p>配置库最多保存 12 个方案，每个保留最近 8 版。版本回退会生成新版本，载入时仅更新草稿。自动备份只保留最近一次写入前的配置。请单独保管重要 JSON，跨站点或清除浏览器数据前先导出。</p>
+</section>
+<section id="privacy">
+<h2>06　站点权限和本机数据</h2>
+<p>本工具不上传配置、不加载站外脚本。网页和下载文件由 GitHub Pages 提供。浏览器按来源管理<a href="https://developer.mozilla.org/en-US/docs/Web/API/HID/getDevices" rel="noreferrer">已授权设备</a>与<a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage" rel="noreferrer">本地存储</a>，同一个 <code>dreamees.github.io</code> 域名下的不同项目路径共享该来源。请仅在信任该来源时授权，建议使用独立浏览器配置文件，使用完毕后撤销站点 HID 权限。</p>
+<p>页面不会自行启动助手或写入设备。备份和方案可能包含个人按键或宏，请勿保存敏感输入。线上站点与本地站点的授权、方案和备份各自独立。网页资源加载后可在断网状态下继续编辑，离线重新加载与下载不保证可用。</p>
+</section>
+<section id="updates">
+<h2>07　此版更新</h2>
+<p>新增 2.4 GHz 独立只读通道、分层键位查看、接收器灯光快照、双键盘快捷键编辑、按键统计、配置版本和 Windows 应用切换。保留有线实时应用和三种连接模拟。</p>
+<p>刷新网页即可取得新版本。升级助手时先退出旧版本，重新下载并解压完整目录，再用原规则自测。此工具不提供刷写固件、配对或恢复出厂设置。</p>
+<a href="../">返回配置工具</a>　<a href="../LICENSE">项目许可</a>　<a href="../THIRD-PARTY.txt">第三方许可</a>
+</section>
+</main>
+</body>
+</html>
