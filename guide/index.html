@@ -8,7 +8,44 @@
 <title>Flow Control · 使用与更新说明</title>
 <link rel="icon" href="../favicon.svg">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f5f5f2;color:#252724;font:16px/1.78 "Segoe UI","Microsoft YaHei",sans-serif}header{background:#252624;color:#fff}main,header div{max-width:960px;margin:auto;padding:28px clamp(18px,5vw,58px)}a{color:#a63812;text-underline-offset:4px}header a{color:#ffc0a9}h1,h2{line-height:1.35;letter-spacing:-.02em}h1{font-size:clamp(27px,4vw,40px)}h2{font-size:23px;margin-top:0}header p{color:#deded9}nav{display:flex;flex-wrap:wrap;gap:9px 22px}section{padding:34px 0;border-bottom:1px solid #d4d6cf}section:first-child{padding-top:8px}img{display:block;width:100%;height:auto;border:1px solid #d4d6cf;border-radius:10px}figure{margin:22px 0 0}figcaption,small{font-size:14px;color:#596158}code,kbd{font-family:Consolas,monospace;font-size:.93em;background:#e5e6df;border-radius:4px;padding:1px 4px;overflow-wrap:anywhere}ol,ul{padding-left:22px}li{margin:.5em 0}strong{font-weight:650}.tip{background:#ffebe1;padding:12px 16px;border-left:3px solid #e8693c}p{overflow-wrap:anywhere}
+* { box-sizing: border-box; }
+body { margin: 0; background: #f4f3f0; color: #292925; font: 15px/1.85 "Segoe UI Variable","Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif; }
+a { color: #9e401e; text-underline-offset: 4px; }
+a:hover { color: #752d13; }
+:focus-visible { outline: 2px solid #bf532d; outline-offset: 4px; }
+header { background: #fdfdfb; border-bottom: 1px solid #e3e2dd; }
+main,header div { max-width: 1200px; margin: auto; padding: 32px clamp(16px,4vw,56px); }
+header a { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; text-decoration: none; }
+header a::before { content: ""; width: 30px; height: 30px; background: url(../favicon.svg) center/contain no-repeat; }
+header p,figcaption,small { color: #696963; font-size: 14px; }
+header p { margin: 8px 0 0; }
+h1,h2,h3 { line-height: 1.4; letter-spacing: -.02em; }
+h1 { margin: 22px 0 0; font-size: clamp(24px,3vw,34px); }
+h2 { font-size: clamp(20px,2vw,24px); margin-top: 0; }
+h3 { margin-top: 26px; font-size: 18px; }
+main { display: grid; grid-template-columns: 190px minmax(0,1fr); gap: 32px; align-items: start; }
+nav { position: sticky; top: 24px; display: grid; gap: 3px; }
+nav a { text-decoration: none; color: #53534d; border-radius: 9px; padding: 7px 12px; font-size: 14px; }
+nav a:hover,nav a:focus { background: #fbe9de; color: #9e401e; }
+article { background: white; border-radius: 18px; padding: 0 clamp(18px,3.5vw,40px); border: 1px solid #e3e2dd; }
+section { padding: 32px 0; scroll-margin-top: 12px; overflow-wrap: anywhere; }
+section+section { border-top: 1px solid #e3e2dd; }
+figure { margin: 22px 0 0; }
+img { display: block; width: 100%; height: auto; border: 1px solid #e3e2dd; border-radius: 10px; }
+figcaption { margin-top: 7px; }
+code,kbd { font: .93em Consolas,monospace; background: #f1f0eb; border-radius: 5px; padding: 2px 5px; }
+ol,ul { padding-left: 22px; }
+li { margin: .65em 0; padding-left: 4px; }
+li::marker { color: #9e401e; font-weight: 600; }
+.tip { background: #fcf1e9; padding: 14px 18px; border-radius: 11px; color: #673a29; }
+@media(max-width:800px) {
+  main { grid-template-columns: minmax(0,1fr); gap: 16px; }
+  main,header div { padding-block: 18px; }
+  nav { display: flex; flex-wrap: wrap; position: static; gap: 4px 12px; }
+  nav a { padding: 4px; }
+  section { padding: 20px 0; }
+  .tip { padding: 12px; }
+}
 </style>
 </head>
 <body>
@@ -16,11 +53,12 @@
 <a href="../">← 返回 Flow Control</a>
 <h1>Flow Lite 84 使用与更新说明</h1>
 <p>非官方配置工具 · 桌面版 Chrome / Edge · 所有插图均由模拟器生成</p>
-<nav><a href="#connect">连接与对照</a><a href="#usb">带入 USB</a><a href="#map">录入快捷键</a><a href="#apps">Chrome 快速入门</a><a href="#light">灯光</a><a href="#restore">备份与恢复</a><a href="#privacy">隐私</a><a href="#updates">更新</a><a href="#english" lang="en">Quick start in English</a></nav>
 </div></header>
 <main>
+<nav><a href="#connect">连接与对照</a><a href="#usb">带入 USB</a><a href="#map">录入快捷键</a><a href="#apps">Chrome 快速入门</a><a href="#light">灯光</a><a href="#restore">备份与恢复</a><a href="#privacy">隐私</a><a href="#updates">更新</a><a href="#english" lang="en">Quick start in English</a></nav>
+<article>
 <section id="connect">
-<h2>01　选择连接方式</h2>
+<h2>选择连接方式</h2>
 <p class="tip">第一次使用建议先进入<a href="../?simulate=receiver">接收器模拟器</a>。连接真机前请核对网页地址，并阅读<a href="#privacy">同域权限说明</a>。请保持键盘唤醒，一次只用一个配置工具。</p>
 <ul>
 <li><strong>2.4 GHz 接收器</strong>　点“连接键盘”，在授权框选 <code>2.4G Wireless Receiver</code>。若已授权多台设备，可在连接方式中指定接收器。点“刷新状态”更新电量与灯光快照。“详情”中的系统是键盘存储的设置，读取键层时请看“按键映射”页上方所选的系统与层级。</li>
@@ -38,7 +76,7 @@
 <figure><a href="./receiver.png"><img src="./receiver.png" alt="模拟接收器的 Windows 基础层，F8 对照本地草稿"></a><figcaption>模拟示例中，F8 可拷贝，F9 仅可定位。点图可放大。</figcaption></figure>
 </section>
 <section id="map">
-<h2>02　录入或点选组合快捷键</h2>
+<h2>录入或点选组合快捷键</h2>
 <ol>
 <li>点实体键盘上的 F8，或点“按键定位”后按 F8。定位用于选择要改的键。遇到 Fn、Esc 或已被重映射的键，请直接点选。</li>
 <li>点“录入快捷键”，保持按钮聚焦，在 10 秒内按住修饰键，再按一个输出键。例如 <kbd>左 Ctrl + 左 Shift + S</kbd>。识别完整组合后自动停止，仅更新预览。</li>
@@ -49,10 +87,10 @@
 <figure><a href="./shortcuts.png"><img loading="lazy" src="./shortcuts.png" alt="模拟 F8 录入 Ctrl、Shift 和 S 后的预览"></a></figure>
 </section>
 <section id="apps">
-<h2>03　让 Chrome 和 VS Code 使用不同快捷键</h2>
+<h2>让 Chrome 和 VS Code 使用不同快捷键</h2>
 <p>需要 Windows 与 PowerShell 7.4 或更高版本。助手只在主动启动后工作，影响同机所有键盘。请让 F 键继续输出原始功能键，不要将应用规则写入键盘。</p>
 <ol>
-<li>打开<a href="../">普通页面</a>的“配置库”，选择“添加 Chrome、Edge 和 VS Code 示例”。确认 Chrome 和 Edge 的 F8 为 Ctrl+L，VS Code 的 F8 为 Ctrl+P，再点“导出助手规则”。模拟器导出的文件只供自测。</li>
+<li>打开<a href="../">普通页面</a>的“配置库”，选择“添加 Chrome、Edge 和 VS Code 示例”。确认 Chrome 和 Edge 的 F8 为 Ctrl+L，VS Code 的 F8 为 Ctrl+P，再点“导出助手规则”。在模拟器内，对应按钮是“导出模拟自测文件”，文件只供自测。</li>
 <li><a href="../downloads/flow84-windows.zip" download>下载 Windows 助手</a>并完整解压。把导出的 JSON 拖到 <code>Test-FlowAppRules.cmd</code>，确认出现 <code>SELF_TEST_PASS</code>。</li>
 <li>双击 <code>Start-FlowAppRules.cmd</code> 选择常规规则文件。切至 Chrome，等待约四分之一秒后按 F8 应聚焦地址栏。切至 VS Code 后按 F8 应打开快速查找。切至未绑定应用会释放规则。无需让网页保持前台。</li>
 <li>助手显示 MATCHED 代表规则生效，STANDBY 代表等待匹配。遇热键冲突或发送失败会停止。返回助手窗口按 Ctrl+C 或关闭窗口即可退出。修改规则后需重新导出并重启助手。</li>
@@ -61,13 +99,13 @@
 <figure><a href="./profiles.png"><img loading="lazy" src="./profiles.png" alt="配置库内的三种应用示例"></a></figure>
 </section>
 <section id="light">
-<h2>04　区分灯光实测与草稿</h2>
+<h2>区分灯光实测与草稿</h2>
 <p>接收器连接后，灯光页默认按最近的实测参数模拟白光。刷新会更新快照。参数缺失时明确显示不可用。切到“草稿预览”可独立编辑，也可试用只在网页播放的动画。逐键可视化只表示网页效果。</p>
 <p>2.4 GHz 真机始终只读。一次受控亮度实验中，写入后的首次查询发生应答错位。重新核对设备与目标值后恢复原值并连续两次读回确认，结果记为 <code>FAILED_RESTORED</code>。模拟器提供首读异常、只读核查和还原演练，不能用于真实设备。</p>
 <figure><a href="./lighting.png"><img loading="lazy" src="./lighting.png" alt="模拟接收器按快照显示涟漪参数"></a></figure>
 </section>
 <section id="restore">
-<h2 id="usb">05　把安全改键带到有线配置</h2>
+<h2 id="usb">把安全改键带到有线配置</h2>
 <p class="tip">接收器只读。若要保留改键，先保存一份草稿，关闭快照并插好数据线，点<strong>保留改键并连接 USB</strong>。普通连接仍会询问是否替换草稿，可取消。完整导入 JSON 会带入其他配置，请勿用它代替单独带入改键。</p>
 <ol>
 <li>只支持基础层已知普通键、修饰键和允许的组合。混有 Fn 层、Fn 键、锁定键、宏、设备、灯光、未知或带标志位的更改时，请先撤销这些更改。应用切换方案请留在配置库。</li>
@@ -79,13 +117,13 @@
 <p>配置库最多保存 12 个方案，每个保留最近 8 版。版本回退会生成新版本，载入时仅更新草稿。自动备份只保留最近一次写入前的配置。请单独保管重要 JSON，跨站点或清除浏览器数据前先导出。</p>
 </section>
 <section id="privacy">
-<h2>06　站点权限和本机数据</h2>
+<h2>站点权限和本机数据</h2>
 <p>本工具不上传配置、不加载站外脚本。网页和下载文件由 GitHub Pages 提供。浏览器按来源管理<a href="https://developer.mozilla.org/en-US/docs/Web/API/HID/getDevices" rel="noreferrer">已授权设备</a>与<a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage" rel="noreferrer">本地存储</a>，同一个 <code>dreamees.github.io</code> 域名下的不同项目路径共享该来源。请仅在信任该来源时授权，建议使用独立浏览器配置文件，使用完毕后撤销站点 HID 权限。</p>
 <p>页面不会自行启动助手或写入设备。备份和方案可能包含个人按键或宏，请勿保存敏感输入。线上站点与本地站点的授权、方案和备份各自独立。网页资源加载后可在断网状态下继续编辑，离线重新加载与下载不保证可用。</p>
 </section>
 <section id="updates">
-<h2>07　此版更新</h2>
-<p>本次将本层读取和差异定位移到实体键盘，新增单键拷贝与安全改键带入 USB、实按录入预览，以及配置库 F 键入口。改进了灰色键帽和窄屏显示。无线保持只读，Windows 助手及权限不变。新流程使用模拟器和合成应答验证，未进行新一轮实机测试。</p>
+<h2>此版更新</h2>
+<p>本次更新了六个页面的导航、设备状态和编辑控件。按键映射并排显示实体键盘与目标键盘，窄屏可分别横向滑动。灯光和按键测试在窄屏显示整块键盘，较长键名会缩写。无线保持只读，Windows 助手及权限不变。本次仅用模拟器和合成应答验证，未进行新一轮实机测试。</p>
 <p>刷新网页即可取得新版本。升级助手时先退出旧版本，重新下载并解压完整目录，再用原规则自测。此工具不提供刷写固件、配对或恢复出厂设置。</p>
 <a href="../">返回配置工具</a>　<a href="../LICENSE">项目许可</a>　<a href="../THIRD-PARTY.txt">第三方许可</a>
 </section>
@@ -101,6 +139,7 @@
 </ol>
 <a href="../">Back to Flow Control</a>
 </section>
+</article>
 </main>
 </body>
 </html>
