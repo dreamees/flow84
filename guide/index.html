@@ -16,25 +16,37 @@
 <a href="../">← 返回 Flow Control</a>
 <h1>Flow Lite 84 使用与更新说明</h1>
 <p>非官方配置工具 · 桌面版 Chrome / Edge · 所有插图均由模拟器生成</p>
-<nav><a href="#connect">连接</a><a href="#map">改键</a><a href="#apps">Chrome 快速入门</a><a href="#light">灯光</a><a href="#restore">备份与恢复</a><a href="#privacy">隐私</a><a href="#updates">更新</a></nav>
+<nav><a href="#connect">连接与对照</a><a href="#usb">带入 USB</a><a href="#map">录入快捷键</a><a href="#apps">Chrome 快速入门</a><a href="#light">灯光</a><a href="#restore">备份与恢复</a><a href="#privacy">隐私</a><a href="#updates">更新</a><a href="#english" lang="en">Quick start in English</a></nav>
 </div></header>
 <main>
 <section id="connect">
 <h2>01　选择连接方式</h2>
 <p class="tip">第一次使用建议先进入<a href="../?simulate=receiver">接收器模拟器</a>。连接真机前请核对网页地址，并阅读<a href="#privacy">同域权限说明</a>。请保持键盘唤醒，一次只用一个配置工具。</p>
 <ul>
-<li><strong>2.4 GHz 接收器</strong>　点“连接键盘”，在授权框选 <code>2.4G Wireless Receiver</code>。若已授权多台设备，可在连接方式中指定接收器。点“刷新状态”重新读取，展开“详情与键位”查看电量、系统和灯效。在线 v1.66 可按系统和层级读取 84 键及锁定设置。结果只供查看，草稿独立保留。</li>
+<li><strong>2.4 GHz 接收器</strong>　点“连接键盘”，在授权框选 <code>2.4G Wireless Receiver</code>。若已授权多台设备，可在连接方式中指定接收器。点“刷新状态”更新电量与灯光快照。“详情”中的系统是键盘存储的设置，读取键层时请看“按键映射”页上方所选的系统与层级。</li>
 <li><strong>USB 有线</strong>　使用数据线，选择 <code>Air84@Lofree</code>。仅核验通过的有线 v1.66 开放手动写入与可选实时应用。保存原始配置后再动手。</li>
 <li><strong>蓝牙</strong>　可离线编辑或使用<a href="../?simulate=bluetooth">蓝牙模拟器</a>。当前没有真机蓝牙读写功能。</li>
 </ul>
 <p>若未选中设备，可重新打开授权框，核对浏览器站点权限及连接方式。若报告异常、读取超时或未报告在线，请停止其他配置工具、唤醒键盘，再手动刷新。页面拒绝在嵌套窗口中运行。</p>
-<figure><a href="./receiver.png"><img src="./receiver.png" alt="模拟接收器展开状态、读取键位和设置"></a><figcaption>插图中的模拟值仅用于演示。点图可放大。</figcaption></figure>
+<h3>2.4 GHz 下对照一个键</h3>
+<ol>
+<li>在“按键映射”选择 Windows 或 macOS、基础层或 Fn 层。连接在线 v1.66 后直接点<strong>读取本层</strong>，无需先选键或展开详情。每次只读这一层的 84 键、回报率、Fn 锁和全键锁。</li>
+<li>核对读取按钮旁的来源、层级和时间。实体键盘显示这次读取的输出，蓝色标记与本地草稿不同的键。点键或用“上一处”“下一处”查看两边的输出，窄屏可横向滑动键盘。</li>
+<li>在模拟器的 Windows 基础层，F8 输出 A，草稿为 F8。点“拷贝此键到草稿”只更改这一键，可撤销或还原。F9 指向宏槽，只能定位，不读取宏内容。真机结果取决于设备。</li>
+</ol>
+<p>“清除”会退出对照。切换系统或层级、离开按键映射页、刷新状态和断开连接都会清除本层结果。取消、超时、应答错位或校验失败时也不会沿用旧键位。先检查连接和键盘唤醒状态，再手动读取。草稿仅留在当前页面，刷新网页前请保存或导出。</p>
+<figure><a href="./receiver.png"><img src="./receiver.png" alt="模拟接收器的 Windows 基础层，F8 对照本地草稿"></a><figcaption>模拟示例中，F8 可拷贝，F9 仅可定位。点图可放大。</figcaption></figure>
 </section>
 <section id="map">
-<h2>02　用双键盘分配快捷键</h2>
-<p>选择 Windows 基础层，在实体键盘点 F8，选“左 Ctrl”，再点“从目标键盘选取”，在右侧点击 L。确认显示 <kbd>左 Ctrl + L</kbd> 后按“分配快捷键”。普通改键直接选目标键即可。组合冲突会提示，受限系统组合无法分配。可撤销、还原单键或导出 JSON。</p>
+<h2>02　录入或点选组合快捷键</h2>
+<ol>
+<li>点实体键盘上的 F8，或点“按键定位”后按 F8。定位用于选择要改的键。遇到 Fn、Esc 或已被重映射的键，请直接点选。</li>
+<li>点“录入快捷键”，保持按钮聚焦，在 10 秒内按住修饰键，再按一个输出键。例如 <kbd>左 Ctrl + 左 Shift + S</kbd>。识别完整组合后自动停止，仅更新预览。</li>
+<li>按 Esc、点“停止录入”或移开焦点可中止。切层或换键会重置预览。系统、浏览器或输入法可能拦截甚至执行快捷键。遇到这类组合，直接勾选左右修饰键，用下拉框或“从目标键盘选取”指定输出。结束点选后，点击目标板会像平常那样分配普通键。</li>
+<li>核对预览和同层冲突提示，点<strong>确认加入草稿</strong>才暂存。保留组合无法分配。确认组合会关闭实时应用，写入仍需单独手动操作。</li>
+</ol>
 <p>“按键测试”只在测试区聚焦时计数，移开焦点暂停，离开页签清空。同一按键松开后再次按下，两次按下相距不超过 50 毫秒记作快速连击，长按重复另计。系统拦截的按键、Fn 和部分音量事件可能无法观测，浏览器无法识别滚轮来源。请勿输入密码。</p>
-<figure><a href="./shortcuts.png"><img loading="lazy" src="./shortcuts.png" alt="目标键盘选键和快捷键预览"></a></figure>
+<figure><a href="./shortcuts.png"><img loading="lazy" src="./shortcuts.png" alt="模拟 F8 录入 Ctrl、Shift 和 S 后的预览"></a></figure>
 </section>
 <section id="apps">
 <h2>03　让 Chrome 和 VS Code 使用不同快捷键</h2>
@@ -45,7 +57,7 @@
 <li>双击 <code>Start-FlowAppRules.cmd</code> 选择常规规则文件。切至 Chrome，等待约四分之一秒后按 F8 应聚焦地址栏。切至 VS Code 后按 F8 应打开快速查找。切至未绑定应用会释放规则。无需让网页保持前台。</li>
 <li>助手显示 MATCHED 代表规则生效，STANDBY 代表等待匹配。遇热键冲突或发送失败会停止。返回助手窗口按 Ctrl+C 或关闭窗口即可退出。修改规则后需重新导出并重启助手。</li>
 </ol>
-<p>自建方案时，在 Windows 基础层设置 F1–F11，目标为 Ctrl 或 Ctrl+Shift 加字母或数字，排除 Q、W。保存命名方案后输入 <code>chrome.exe</code> 等进程名并关联。逐条查看不支持的映射，确认后再导出。规则文件只含进程名和支持的快捷键，不含窗口标题。助手按进程名称匹配，同名程序都可能触发。</p>
+<p>自建方案时，在配置库点 F1–F11 之一，页面会定位到 Windows 基础层的组合编辑器。目标为 Ctrl 或 Ctrl+Shift 加字母或数字，排除 Q、W。确认加入草稿后回到配置库，核对草稿映射，点“前往填写方案名称”。保存后输入 <code>chrome.exe</code> 等进程名并关联。逐条查看不支持的映射，确认后再导出。规则文件只含进程名和支持的快捷键，不含窗口标题。助手按进程名称匹配，同名程序都可能触发。</p>
 <figure><a href="./profiles.png"><img loading="lazy" src="./profiles.png" alt="配置库内的三种应用示例"></a></figure>
 </section>
 <section id="light">
@@ -55,8 +67,15 @@
 <figure><a href="./lighting.png"><img loading="lazy" src="./lighting.png" alt="模拟接收器按快照显示涟漪参数"></a></figure>
 </section>
 <section id="restore">
-<h2>05　先备份，后写入</h2>
-<p>有线连接后先从“文件 → 导出”保存原始配置。导入或恢复备份只载入草稿。核对布局和差异后再点“全部应用”。实时应用默认关闭，开启后普通改键和支持的背光编辑会自动写入闪存。宏、组合快捷键和设备项需要手动检查。写中断开或回读失败时可能已部分生效，请重连读取后再判断，勿重复盲写。</p>
+<h2 id="usb">05　把安全改键带到有线配置</h2>
+<p class="tip">接收器只读。若要保留改键，先保存一份草稿，关闭快照并插好数据线，点<strong>保留改键并连接 USB</strong>。普通连接仍会询问是否替换草稿，可取消。完整导入 JSON 会带入其他配置，请勿用它代替单独带入改键。</p>
+<ol>
+<li>只支持基础层已知普通键、修饰键和允许的组合。混有 Fn 层、Fn 键、锁定键、宏、设备、灯光、未知或带标志位的更改时，请先撤销这些更改。应用切换方案请留在配置库。</li>
+<li>选择有线 <code>Air84@Lofree</code>。网页核验 v1.66 后从新读到的配置开始，只带入改过的键。若有目标键原本承载 Fn、宏或其他受保护映射，整批停止，保留原草稿。</li>
+<li>连接成功后保持实时应用关闭。点“查看差异”逐项核对。点“放弃全部更改”可回到本次 USB 读取值。若已一致，无需应用。在模拟器中切到有线 USB 场景，选择“保留改键并连接模拟 USB”即可演练。</li>
+</ol>
+<h3>备份和恢复</h3>
+<p>普通有线连接读完后，编辑前先从“文件 → 导出”保存原始配置。若选择了保留改键，导出的是带有改键的草稿。如需原始配置，请另存草稿后放弃更改，再导出原始配置。导入或恢复备份只载入草稿。核对布局和差异后再点“全部应用”。实时应用默认关闭，开启后普通改键和支持的背光编辑会自动写入闪存。宏、组合快捷键和设备项需要手动检查。写中断开或回读失败时可能已部分生效，请重连读取后再判断，勿重复盲写。</p>
 <p>配置库最多保存 12 个方案，每个保留最近 8 版。版本回退会生成新版本，载入时仅更新草稿。自动备份只保留最近一次写入前的配置。请单独保管重要 JSON，跨站点或清除浏览器数据前先导出。</p>
 </section>
 <section id="privacy">
@@ -66,9 +85,21 @@
 </section>
 <section id="updates">
 <h2>07　此版更新</h2>
-<p>新增 2.4 GHz 独立只读通道、分层键位查看、接收器灯光快照、双键盘快捷键编辑、按键统计、配置版本和 Windows 应用切换。保留有线实时应用和三种连接模拟。</p>
+<p>本次将本层读取和差异定位移到实体键盘，新增单键拷贝与安全改键带入 USB、实按录入预览，以及配置库 F 键入口。改进了灰色键帽和窄屏显示。无线保持只读，Windows 助手及权限不变。新流程使用模拟器和合成应答验证，未进行新一轮实机测试。</p>
 <p>刷新网页即可取得新版本。升级助手时先退出旧版本，重新下载并解压完整目录，再用原规则自测。此工具不提供刷写固件、配对或恢复出厂设置。</p>
 <a href="../">返回配置工具</a>　<a href="../LICENSE">项目许可</a>　<a href="../THIRD-PARTY.txt">第三方许可</a>
+</section>
+<section id="english" lang="en">
+<h2>Quick start and updates</h2>
+<p>Use desktop Chrome or Edge. Check the site before connecting. Sites under the same origin share permissions and local storage. All illustrations use simulated devices.</p>
+<ol>
+<li>Connect the 2.4 GHz receiver with an awake v1.66 keyboard. Under Key assignment choose the layout and layer, then select <strong>Read layer</strong>. Check the source and time. Blue marks differences from your local draft. Use Prev or Next and compare the two outputs. Copy only a supported key, or locate it for editing. Undo is available. The receiver is read only.</li>
+<li>Switching layers, refreshing status, leaving this tab or losing the connection clears the comparison. If a reply is late or invalid, wake the keyboard, check the connection and read again manually.</li>
+<li>Select a physical key and choose <strong>Record shortcut</strong>. Hold a modifier and press one key within ten seconds. Esc, Stop recording or loss of focus ends capture. Use manual controls for system shortcuts that may run or be intercepted. Review conflicts and select <strong>Confirm in draft</strong>. No shortcut is applied automatically.</li>
+<li>For Windows app rules, select F1–F11 in Profiles. Save the Windows base-layer draft, link the application and export the rules. Keep the keyboard’s original F keys. The optional Windows helper and its permissions are unchanged.</li>
+<li>To move ordinary base-layer edits or allowed shortcuts to USB, save a copy and close the snapshot. Choose <strong>Keep key edits and connect USB</strong>. Only edited keys are staged over a fresh, verified v1.66 read. A protected destination stops the entire transfer. Live apply stays off. Review changes or use Discard all to return to the USB read. Regular USB connection can replace your draft after confirmation.</li>
+</ol>
+<a href="../">Back to Flow Control</a>
 </section>
 </main>
 </body>
