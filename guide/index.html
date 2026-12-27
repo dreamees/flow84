@@ -9,35 +9,48 @@
 <link rel="icon" href="../favicon.svg">
 <style>
 * { box-sizing: border-box; }
-body { margin: 0; background: #f4f3f0; color: #292925; font: 15px/1.85 "Segoe UI Variable","Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif; }
-a { color: #9e401e; text-underline-offset: 4px; }
-a:hover { color: #752d13; }
-:focus-visible { outline: 2px solid #bf532d; outline-offset: 4px; }
-header { background: #fdfdfb; border-bottom: 1px solid #e3e2dd; }
-main,header div { max-width: 1200px; margin: auto; padding: 32px clamp(16px,4vw,56px); }
+:root {
+  color-scheme: dark;
+  --bg: #151719; --surface: #202325; --text: #f0f2f3; --secondary: #bbc1c5;
+  --line: #383e41; --accent: #86e7c7; --soft: #223e37; --key: #303438;
+}
+:root:has(#light-theme:checked) {
+  color-scheme: light;
+  --bg: #f1f3f4; --surface: #fff; --text: #1e2529; --secondary: #566168;
+  --line: #d9dfe1; --accent: #06654f; --soft: #dbf2ea; --key: #e9edef;
+}
+.theme { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; cursor: pointer; color: var(--secondary); }
+.theme input { width: 17px; height: 17px; margin: 0; accent-color: var(--accent); }
+header .tools { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 0; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.85 "Segoe UI Variable","Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif; }
+a { color: var(--accent); text-underline-offset: 4px; }
+a:hover { color: var(--text); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+header { background: var(--surface); border-bottom: 1px solid var(--line); }
+main,header div { max-width: 1260px; margin: auto; padding: 32px clamp(16px,4vw,56px); }
 header a { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; text-decoration: none; }
 header a::before { content: ""; width: 30px; height: 30px; background: url(../favicon.svg) center/contain no-repeat; }
-header p,figcaption,small { color: #696963; font-size: 14px; }
+header p,figcaption,small { color: var(--secondary); font-size: 14px; }
 header p { margin: 8px 0 0; }
 h1,h2,h3 { line-height: 1.4; letter-spacing: -.02em; }
 h1 { margin: 22px 0 0; font-size: clamp(24px,3vw,34px); }
 h2 { font-size: clamp(20px,2vw,24px); margin-top: 0; }
 h3 { margin-top: 26px; font-size: 18px; }
-main { display: grid; grid-template-columns: 190px minmax(0,1fr); gap: 32px; align-items: start; }
+main { display: grid; grid-template-columns: 200px minmax(0,1fr); gap: 32px; align-items: start; }
 nav { position: sticky; top: 24px; display: grid; gap: 3px; }
-nav a { text-decoration: none; color: #53534d; border-radius: 9px; padding: 7px 12px; font-size: 14px; }
-nav a:hover,nav a:focus { background: #fbe9de; color: #9e401e; }
-article { background: white; border-radius: 18px; padding: 0 clamp(18px,3.5vw,40px); border: 1px solid #e3e2dd; }
+nav a { text-decoration: none; color: var(--secondary); border-radius: 9px; padding: 7px 12px; font-size: 14px; }
+nav a:hover,nav a:focus { background: var(--soft); color: var(--accent); }
+article { background: var(--surface); border-radius: 12px; padding: 0 clamp(18px,3.5vw,40px); border: 1px solid var(--line); }
 section { padding: 32px 0; scroll-margin-top: 12px; overflow-wrap: anywhere; }
-section+section { border-top: 1px solid #e3e2dd; }
+section+section { border-top: 1px solid var(--line); }
 figure { margin: 22px 0 0; }
-img { display: block; width: 100%; height: auto; border: 1px solid #e3e2dd; border-radius: 10px; }
+img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; }
 figcaption { margin-top: 7px; }
-code,kbd { font: .93em Consolas,monospace; background: #f1f0eb; border-radius: 5px; padding: 2px 5px; }
+code,kbd { font: .93em Consolas,monospace; background: var(--key); border-radius: 5px; padding: 2px 5px; }
 ol,ul { padding-left: 22px; }
 li { margin: .65em 0; padding-left: 4px; }
-li::marker { color: #9e401e; font-weight: 600; }
-.tip { background: #fcf1e9; padding: 14px 18px; border-radius: 11px; color: #673a29; }
+li::marker { color: var(--accent); font-weight: 600; }
+.tip { background: var(--soft); padding: 14px 18px; border-radius: 11px; color: var(--text); }
 @media(max-width:800px) {
   main { grid-template-columns: minmax(0,1fr); gap: 16px; }
   main,header div { padding-block: 18px; }
@@ -50,26 +63,37 @@ li::marker { color: #9e401e; font-weight: 600; }
 </head>
 <body>
 <header><div>
-<a href="../">← 返回 Flow Control</a>
+<section class="tools"><a href="../">返回 Flow Control</a>
+<label class="theme"><input type="checkbox" id="light-theme">浅色 / Light</label></section>
 <h1>Flow Lite 84 使用与更新说明</h1>
 <p>非官方配置工具 · 桌面版 Chrome / Edge · 所有插图均由模拟器生成</p>
 </div></header>
 <main>
-<nav><a href="#connect">连接与对照</a><a href="#usb">带入 USB</a><a href="#map">录入快捷键</a><a href="#apps">Chrome 快速入门</a><a href="#light">灯光</a><a href="#restore">备份与恢复</a><a href="#privacy">隐私</a><a href="#updates">更新</a><a href="#english" lang="en">Quick start in English</a></nav>
+<nav aria-label="目录"><a href="#live">即时应用与撤销</a><a href="#connect">连接与对照</a><a href="#usb">带入 USB</a><a href="#map">录入快捷键</a><a href="#apps">Chrome 快速入门</a><a href="#light">灯光</a><a href="#restore">备份与恢复</a><a href="#privacy">隐私</a><a href="#updates">更新</a><a href="#english" lang="en">Quick start in English</a></nav>
 <article>
+<section id="live">
+<h2>即时应用与撤销</h2>
+<p class="tip"><strong>即时应用会写入键盘闪存。</strong>主动连接并核验通过的 USB 有线 v1.66 新会话默认开启。只想试效果时，请先关闭“即时应用”，或使用<a href="../?simulate=usb">虚拟 USB</a>。连接和切换开关本身均不写入。</p>
+<ol>
+<li>点“连接键盘”，选择有线设备。首次编辑前，用“文件 → 导出”保留原始配置。请先核对状态条，确认在编辑真机还是模拟器。</li>
+<li>在“按键映射”里点实体键，再点目标键。例如选 A，再选 B。连续修改会在停手后合并。显示等待或正在应用时，请保持页面可见、连接稳定。</li>
+<li>看到<strong>已回读核验</strong>后，点<strong>撤销上次应用</strong>可退回上一批即时编辑前的设置。撤销也会写入并重新回读。仍在草稿中的修改用“放弃全部更改”处理。</li>
+</ol>
+<p>关闭开关后，先看草稿差异，再点“全部应用”。浏览器会记住手动选择，模拟器和真机分别保存。宏、锁定、系统切换、受保护按键、导入和恢复需要手动核对。遇到错误请停止操作，重新连接读取，勿连续重试。</p>
+</section>
 <section id="connect">
 <h2>选择连接方式</h2>
-<p class="tip">第一次使用建议先进入<a href="../?simulate=receiver">接收器模拟器</a>。连接真机前请核对网页地址，并阅读<a href="#privacy">同域权限说明</a>。请保持键盘唤醒，一次只用一个配置工具。</p>
+<p class="tip">演练无线对照时，请进入<a href="../?simulate=receiver">接收器模拟器</a>。连接真机前请核对网页地址，并阅读<a href="#privacy">同域权限说明</a>。请保持键盘唤醒，一次只用一个配置工具。</p>
 <ul>
 <li><strong>2.4 GHz 接收器</strong>　点“连接键盘”，在授权框选 <code>2.4G Wireless Receiver</code>。若已授权多台设备，可在连接方式中指定接收器。点“刷新状态”更新电量与灯光快照。“详情”中的系统是键盘存储的设置，读取键层时请看“按键映射”页上方所选的系统与层级。</li>
-<li><strong>USB 有线</strong>　使用数据线，选择 <code>Air84@Lofree</code>。仅核验通过的有线 v1.66 开放手动写入与可选实时应用。保存原始配置后再动手。</li>
+<li><strong>USB 有线</strong>　使用数据线，选择 <code>Air84@Lofree</code>。只允许经核验的有线 v1.66 写入。保存原始配置后再动手。</li>
 <li><strong>蓝牙</strong>　可离线编辑或使用<a href="../?simulate=bluetooth">蓝牙模拟器</a>。当前没有真机蓝牙读写功能。</li>
 </ul>
 <p>若未选中设备，可重新打开授权框，核对浏览器站点权限及连接方式。若报告异常、读取超时或未报告在线，请停止其他配置工具、唤醒键盘，再手动刷新。页面拒绝在嵌套窗口中运行。</p>
 <h3>2.4 GHz 下对照一个键</h3>
 <ol>
 <li>在“按键映射”选择 Windows 或 macOS、基础层或 Fn 层。连接在线 v1.66 后直接点<strong>读取本层</strong>，无需先选键或展开详情。每次只读这一层的 84 键、回报率、Fn 锁和全键锁。</li>
-<li>核对读取按钮旁的来源、层级和时间。实体键盘显示这次读取的输出，蓝色标记与本地草稿不同的键。点键或用“上一处”“下一处”查看两边的输出，窄屏可横向滑动键盘。</li>
+<li>核对读取按钮旁的来源、层级和时间。实体键盘显示这次读取的输出，标记出与本地草稿不同的键。点键或用“上一处”“下一处”查看两边的输出，窄屏可横向滑动键盘。</li>
 <li>在模拟器的 Windows 基础层，F8 输出 A，草稿为 F8。点“拷贝此键到草稿”只更改这一键，可撤销或还原。F9 指向宏槽，只能定位，不读取宏内容。真机结果取决于设备。</li>
 </ol>
 <p>“清除”会退出对照。切换系统或层级、离开按键映射页、刷新状态和断开连接都会清除本层结果。取消、超时、应答错位或校验失败时也不会沿用旧键位。先检查连接和键盘唤醒状态，再手动读取。草稿仅留在当前页面，刷新网页前请保存或导出。</p>
@@ -79,9 +103,9 @@ li::marker { color: #9e401e; font-weight: 600; }
 <h2>录入或点选组合快捷键</h2>
 <ol>
 <li>点实体键盘上的 F8，或点“按键定位”后按 F8。定位用于选择要改的键。遇到 Fn、Esc 或已被重映射的键，请直接点选。</li>
-<li>点“录入快捷键”，保持按钮聚焦，在 10 秒内按住修饰键，再按一个输出键。例如 <kbd>左 Ctrl + 左 Shift + S</kbd>。识别完整组合后自动停止，仅更新预览。</li>
+<li>点“录入快捷键”，保持按钮聚焦，在 10 秒内按住修饰键，再按一个输出键。例如 <kbd>左 Ctrl + 左 Shift + S</kbd>。识别完整组合后自动停止。即时应用开启时，无冲突且符合条件的组合会在停手后写入。</li>
 <li>按 Esc、点“停止录入”或移开焦点可中止。切层或换键会重置预览。系统、浏览器或输入法可能拦截甚至执行快捷键。遇到这类组合，直接勾选左右修饰键，用下拉框或“从目标键盘选取”指定输出。结束点选后，点击目标板会像平常那样分配普通键。</li>
-<li>核对预览和同层冲突提示，点<strong>确认加入草稿</strong>才暂存。保留组合无法分配。确认组合会关闭实时应用，写入仍需单独手动操作。</li>
+<li>只勾选修饰键不会写入。即时应用以最终选定的输出键或成功录入的组合为准。同层冲突不会自动应用，系统保留组合无法分配。手动模式请核对预览，再点<strong>确认加入草稿</strong>。</li>
 </ol>
 <p>“按键测试”只在测试区聚焦时计数，移开焦点暂停，离开页签清空。同一按键松开后再次按下，两次按下相距不超过 50 毫秒记作快速连击，长按重复另计。系统拦截的按键、Fn 和部分音量事件可能无法观测，浏览器无法识别滚轮来源。请勿输入密码。</p>
 <figure><a href="./shortcuts.png"><img loading="lazy" src="./shortcuts.png" alt="模拟 F8 录入 Ctrl、Shift 和 S 后的预览"></a></figure>
@@ -99,7 +123,8 @@ li::marker { color: #9e401e; font-weight: 600; }
 <figure><a href="./profiles.png"><img loading="lazy" src="./profiles.png" alt="配置库内的三种应用示例"></a></figure>
 </section>
 <section id="light">
-<h2>区分灯光实测与草稿</h2>
+<h2>灯光与预设</h2>
+<p>即时应用支持原生灯效、预设、背光开关、可调亮度和速度以及菜单内的熄灯时间。拖动滑块时，松开后再合并写入。仅网页模拟的动画不会发送到键盘。</p>
 <p>接收器连接后，灯光页默认按最近的实测参数模拟白光。刷新会更新快照。参数缺失时明确显示不可用。切到“草稿预览”可独立编辑，也可试用只在网页播放的动画。逐键可视化只表示网页效果。</p>
 <p>2.4 GHz 真机始终只读。一次受控亮度实验中，写入后的首次查询发生应答错位。重新核对设备与目标值后恢复原值并连续两次读回确认，结果记为 <code>FAILED_RESTORED</code>。模拟器提供首读异常、只读核查和还原演练，不能用于真实设备。</p>
 <figure><a href="./lighting.png"><img loading="lazy" src="./lighting.png" alt="模拟接收器按快照显示涟漪参数"></a></figure>
@@ -110,20 +135,20 @@ li::marker { color: #9e401e; font-weight: 600; }
 <ol>
 <li>只支持基础层已知普通键、修饰键和允许的组合。混有 Fn 层、Fn 键、锁定键、宏、设备、灯光、未知或带标志位的更改时，请先撤销这些更改。应用切换方案请留在配置库。</li>
 <li>选择有线 <code>Air84@Lofree</code>。网页核验 v1.66 后从新读到的配置开始，只带入改过的键。若有目标键原本承载 Fn、宏或其他受保护映射，整批停止，保留原草稿。</li>
-<li>连接成功后保持实时应用关闭。点“查看差异”逐项核对。点“放弃全部更改”可回到本次 USB 读取值。若已一致，无需应用。在模拟器中切到有线 USB 场景，选择“保留改键并连接模拟 USB”即可演练。</li>
+<li>带入改键后保持即时应用关闭。点“查看差异”逐项核对。点“放弃全部更改”可回到本次 USB 读取值。若已一致，无需应用。在模拟器中切到有线 USB 场景，选择“保留改键并连接模拟 USB”即可演练。</li>
 </ol>
 <h3>备份和恢复</h3>
-<p>普通有线连接读完后，编辑前先从“文件 → 导出”保存原始配置。若选择了保留改键，导出的是带有改键的草稿。如需原始配置，请另存草稿后放弃更改，再导出原始配置。导入或恢复备份只载入草稿。核对布局和差异后再点“全部应用”。实时应用默认关闭，开启后普通改键和支持的背光编辑会自动写入闪存。宏、组合快捷键和设备项需要手动检查。写中断开或回读失败时可能已部分生效，请重连读取后再判断，勿重复盲写。</p>
+<p>普通有线连接读完后，编辑前先从“文件 → 导出”保存原始配置。若选择了保留改键，导出的是带有改键的草稿。如需原始配置，请另存草稿后放弃更改，再导出原始配置。导入或恢复备份只载入草稿。核对布局和差异后再点“全部应用”。写中断开或回读失败时可能已部分生效，请重连读取后再判断，勿重复盲写。</p>
 <p>配置库最多保存 12 个方案，每个保留最近 8 版。版本回退会生成新版本，载入时仅更新草稿。自动备份只保留最近一次写入前的配置。请单独保管重要 JSON，跨站点或清除浏览器数据前先导出。</p>
 </section>
 <section id="privacy">
 <h2>站点权限和本机数据</h2>
 <p>本工具不上传配置、不加载站外脚本。网页和下载文件由 GitHub Pages 提供。浏览器按来源管理<a href="https://developer.mozilla.org/en-US/docs/Web/API/HID/getDevices" rel="noreferrer">已授权设备</a>与<a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage" rel="noreferrer">本地存储</a>，同一个 <code>dreamees.github.io</code> 域名下的不同项目路径共享该来源。请仅在信任该来源时授权，建议使用独立浏览器配置文件，使用完毕后撤销站点 HID 权限。</p>
-<p>页面不会自行启动助手或写入设备。备份和方案可能包含个人按键或宏，请勿保存敏感输入。线上站点与本地站点的授权、方案和备份各自独立。网页资源加载后可在断网状态下继续编辑，离线重新加载与下载不保证可用。</p>
+<p>页面不会自行启动助手。即时应用开启时，符合条件的编辑会自动写入键盘。备份和方案可能包含个人按键或宏，请勿保存敏感输入。线上站点与本地站点的授权、方案和备份各自独立。网页资源加载后可在断网状态下继续编辑，离线重新加载与下载不保证可用。</p>
 </section>
 <section id="updates">
 <h2>此版更新</h2>
-<p>本次更新了六个页面的导航、设备状态和编辑控件。按键映射并排显示实体键盘与目标键盘，窄屏可分别横向滑动。灯光和按键测试在窄屏显示整块键盘，较长键名会缩写。无线保持只读，Windows 助手及权限不变。本次仅用模拟器和合成应答验证，未进行新一轮实机测试。</p>
+<p>六页共用顶部导航，默认深石墨主题。主界面的主题按钮可切换并记住浅色。USB 有线新增默认即时应用、写入状态和一步撤销。按键映射并排显示实体键盘与目标键盘，窄屏可分别横向滑动。灯光和按键测试在窄屏显示整块键盘，较长键名会缩写。无线保持只读，Windows 助手及权限不变。本次仅用模拟器和合成应答验证，未进行新一轮实机测试。</p>
 <p>刷新网页即可取得新版本。升级助手时先退出旧版本，重新下载并解压完整目录，再用原规则自测。此工具不提供刷写固件、配对或恢复出厂设置。</p>
 <a href="../">返回配置工具</a>　<a href="../LICENSE">项目许可</a>　<a href="../THIRD-PARTY.txt">第三方许可</a>
 </section>
@@ -131,9 +156,11 @@ li::marker { color: #9e401e; font-weight: 600; }
 <h2>Quick start and updates</h2>
 <p>Use desktop Chrome or Edge. Check the site before connecting. Sites under the same origin share permissions and local storage. All illustrations use simulated devices.</p>
 <ol>
-<li>Connect the 2.4 GHz receiver with an awake v1.66 keyboard. Under Key assignment choose the layout and layer, then select <strong>Read layer</strong>. Check the source and time. Blue marks differences from your local draft. Use Prev or Next and compare the two outputs. Copy only a supported key, or locate it for editing. Undo is available. The receiver is read only.</li>
+<li><strong>Live apply writes to keyboard flash.</strong> It is on by default for a new, verified wired v1.66 session. Connecting and toggling the switch do not write. Export the original first. Turn Live apply off to stage edits and use Apply all. The browser remembers manual mode separately for USB and simulation.</li>
+<li>Select a physical key, then an output. Supported remaps and native lighting controls apply after a pause. Wait for verified readback, then use <strong>Undo last apply</strong> to restore the previous settings and verify again. If verification fails, reconnect and read before making another change.</li>
+<li>Connect the 2.4 GHz receiver with an awake v1.66 keyboard. Under Key assignment choose the layout and layer, then select <strong>Read layer</strong>. Check the source and time. The highlighted keys show differences from your local draft. Use Prev or Next and compare the two outputs. Copy only a supported key, or locate it for editing. Undo is available. The receiver is read only.</li>
 <li>Switching layers, refreshing status, leaving this tab or losing the connection clears the comparison. If a reply is late or invalid, wake the keyboard, check the connection and read again manually.</li>
-<li>Select a physical key and choose <strong>Record shortcut</strong>. Hold a modifier and press one key within ten seconds. Esc, Stop recording or loss of focus ends capture. Use manual controls for system shortcuts that may run or be intercepted. Review conflicts and select <strong>Confirm in draft</strong>. No shortcut is applied automatically.</li>
+<li>Select a physical key and choose <strong>Record shortcut</strong>. Hold a modifier and press one key within ten seconds. Esc, Stop recording or loss of focus ends capture. Use manual controls for system shortcuts that may run or be intercepted. In Live apply, a valid, conflict-free recording or final output selection can be written automatically. Modifiers alone never trigger a write. In manual mode, review and select <strong>Confirm in draft</strong>.</li>
 <li>For Windows app rules, select F1–F11 in Profiles. Save the Windows base-layer draft, link the application and export the rules. Keep the keyboard’s original F keys. The optional Windows helper and its permissions are unchanged.</li>
 <li>To move ordinary base-layer edits or allowed shortcuts to USB, save a copy and close the snapshot. Choose <strong>Keep key edits and connect USB</strong>. Only edited keys are staged over a fresh, verified v1.66 read. A protected destination stops the entire transfer. Live apply stays off. Review changes or use Discard all to return to the USB read. Regular USB connection can replace your draft after confirmation.</li>
 </ol>
