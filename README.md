@@ -2,7 +2,7 @@
 
 [打开键盘设置](https://dreamees.github.io/flow84/) · [使用与更新说明](https://dreamees.github.io/flow84/guide/) · [模拟器](https://dreamees.github.io/flow84/?simulate=receiver)
 
-非官方网页配置工具，适用于桌面版 Chrome 或 Edge。2.4 GHz 接收器只读。主动连接并核验通过的 USB 有线 v1.66 新会话默认开启即时应用。符合条件的改键和灯光编辑会写入键盘闪存。请先导出原始配置，只想预览时关闭即时应用或使用模拟器。蓝牙只提供模拟。浏览器按来源共享设备授权和本地数据，请先阅读使用说明。
+非官方网页配置工具，适用于桌面版 Chrome 或 Edge。USB 有线 v1.66 支持即时应用和完整备份。2.4 GHz 接收器先显示只读快照，点“启用无线编辑”可单独应用 Windows 基础层普通键、安全组合或已开启的涟漪模式亮度。即时应用会写入键盘闪存，只想预览时请关闭即时应用或使用模拟器。蓝牙可尝试读取标准电量，不写配置。浏览器按来源共享设备授权和本地数据，请先阅读使用说明。
 
 [Windows 应用快捷键助手](downloads/flow84-windows.zip)需要 PowerShell 7.4+。解压后先用 Test-FlowAppRules.cmd 自测，再用 Start-FlowAppRules.cmd 选择导出的常规规则。按 Ctrl+C 或关闭助手窗口停止。
 
