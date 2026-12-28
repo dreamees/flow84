@@ -89,15 +89,16 @@ li::marker { color: var(--accent); font-weight: 600; }
 <li><strong>USB 有线</strong>　使用数据线，选择 <code>Air84@Lofree</code>。只允许经核验的有线 v1.66 写入。保存原始配置后再动手。</li>
 <li><strong>蓝牙</strong>　可离线编辑或使用<a href="../?simulate=bluetooth">蓝牙模拟器</a>。在支持 Web Bluetooth 的桌面浏览器中，选择“蓝牙电量”，点击“选择设备并读取电量”，选择已配对的 <code>Flow84-L@Lofree</code>。如出现配对或 PIN 提示，请取消。只有成功读取标准电量服务才显示本次读数与时间。该读数仅说明读取时的状态。蓝牙不写配置。</li>
 </ul>
-<p>若未选中设备，可重新打开授权框，核对浏览器站点权限及连接方式。若报告异常、读取超时或未报告在线，请停止其他配置工具、唤醒键盘，再手动刷新。页面拒绝在嵌套窗口中运行。</p>
+<p>若未选中设备，可重新打开授权框，核对浏览器站点权限及连接方式。若接收器未及时应答，请关闭其他配置工具，保持接收器连接，手动唤醒键盘，再重新连接并读取实际设置。超时不能确定键盘是否已休眠。写入时遇到异常，请先核对当前值，勿直接重发。页面拒绝在嵌套窗口中运行。</p>
 <h3>2.4 GHz 即时应用</h3>
 <p>连接后只显示快照。请只保留一台已授权的配置设备。在线 v1.66、Windows 布局、受支持的原生灯效和有效的设备状态核验通过后，点<strong>启用无线编辑</strong>，等待重新读取。</p>
 <ol>
-<li>在 Windows 基础层选一个普通键，选择新按键或完成一个允许的组合。原值和目标都必须可以安全写回。Fn、锁定键、宏、系统保留组合和冲突的快捷键不会写入。</li>
+<li>在 Windows 基础层选一个普通键，选择新按键或完成一个允许的组合。原值和目标都必须可以安全写回。物理 Fn 键、锁定键、宏、系统保留组合和冲突的快捷键不会写入。</li>
+<li>Windows Fn 层只允许将普通字符改为另一个普通字符。可以选 24 个字母键（排除 N、M）、数字 5 至 9 和 0，以及减号、等号、左右方括号、分号、单引号、逗号、句点和斜杠。原输出和目标也必须在这 39 个字符内。Fn 锁开启、带标志位或已有特殊功能时不可改。例如在“按键映射”选 Windows 和 Fn 层，点实体键 <kbd>]</kbd>，再点目标键 <kbd>[</kbd>。请勿用物理 Fn 组合来选键。</li>
 <li>每次只改一项。即时应用会在停手约 480 毫秒后开始核对和写入。也可关闭即时应用，查看差异后手动应用。按键编辑不需要开灯。</li>
 <li>等到“已回读核验”。如需还原，点“撤销上次应用”。校验未完成时请重连查看实际值，避免重复发送。</li>
 </ol>
-<p>无线编辑只读取 Windows 基础层和部分设置。未读层和宏使用本地默认值。断开后部分草稿仍不能导出为完整配置或存入配置库。要使用完整备份，请通过 USB 读取。</p>
+<p>无线编辑只使用本次读取的 Windows 键位和部分设置。未读内容使用本地模板。断开后部分草稿仍不能导出为完整配置或存入配置库。要使用完整备份，请通过 USB 读取。</p>
 <h3>2.4 GHz 下对照一个键</h3>
 <ol>
 <li>在“按键映射”选择 Windows 或 macOS、基础层或 Fn 层。连接在线 v1.66 后直接点<strong>读取本层</strong>，无需先选键或展开详情。每次只读这一层的 84 键、回报率、Fn 锁和全键锁。</li>
@@ -134,8 +135,9 @@ li::marker { color: var(--accent); font-weight: 600; }
 <h2>灯光与预设</h2>
 <p>有线即时应用支持原生灯效、预设、背光开关、可调亮度和速度以及菜单内的熄灯时间。拖动滑块时，松开后再合并写入。仅网页模拟的动画不会发送到键盘。</p>
 <p>接收器连接后，灯光页默认按最近的实测参数模拟白光。刷新会更新快照。参数缺失时明确显示不可用。切到“草稿预览”可独立编辑，也可试用只在网页播放的动画。逐键可视化只表示网页效果。</p>
-<p>启用无线编辑后，仅在当前为涟漪（灯效 8）且背光已开时，可单独调整亮度。速度、背光开关、灯效和熄灯时间请通过有线 USB 调整。模拟器另有异常回读与还原演练，仅操作模拟设备。</p>
-<figure><a href="./lighting.png"><img loading="lazy" src="./lighting.png" alt="模拟接收器按快照显示涟漪参数"></a></figure>
+<p>启用无线编辑后，背光开启时，可切换 9 种原生灯效。切换只选择模式，保留各自已有的速度、亮度和颜色参数。常亮和彩虹循环不能调速，其他 7 种可选 0–4 档。请先等切换核验完成，再调整速度。涟漪模式另可调亮度。关灯时不发送灯光更改，如需开关背光请使用有线 USB。</p>
+<p>自动熄灯可选从不、10 秒、30 秒、1、2、5、10 或 15 分钟。这里只控制背光，无法设置整机休眠。模拟器另有异常回读与还原演练，仅操作模拟设备。</p>
+<figure><a href="./lighting.png"><img loading="lazy" src="./lighting.png" alt="模拟接收器启用无线编辑后的灯效、速度与熄灯选项"></a></figure>
 </section>
 <section id="restore">
 <h2 id="usb">把安全改键带到有线配置</h2>
@@ -156,7 +158,7 @@ li::marker { color: var(--accent); font-weight: 600; }
 </section>
 <section id="updates">
 <h2>此版更新</h2>
-<p>六页共用顶部导航，默认深石墨主题。主界面的主题按钮可切换并记住浅色。USB 有线新增默认即时应用、写入状态和一步撤销。按键映射并排显示实体键盘与目标键盘，窄屏可分别横向滑动。灯光和按键测试在窄屏显示整块键盘，较长键名会缩写。新增 2.4 GHz 受限无线编辑与蓝牙电量入口。已用 v1.66 实机在接收器上验证普通改键、组合键与亮度三种配置记录，逐项恢复并复读确认。网页交互另用模拟设备验证。Windows 助手不变。</p>
+<p>2.4 GHz 接收器新增灯效切换、速度、自动熄灯与 Fn 层单键编辑，均可即时应用、手动应用或撤销上次应用。在 v1.66 实机上分别验证了涟漪与正弦波切换、涟漪调速、自动熄灯计时和 Windows Fn 层右方括号改键。每项均恢复原值并双读核对。速度、计时和 Fn 改键的扩展读取曾超时。Fn 恢复后首次全量核对中断，另开只读会话分段双读全部 247 条记录，均与备份一致。没有重复写入。其余选项通过相同记录格式的离线测试，未逐项写入实机。验证覆盖配置记录，未测试实际按键输出或长时间熄灯行为。蓝牙仍只读电量。Windows 助手不变。</p>
 <p>刷新网页即可取得新版本。升级助手时先退出旧版本，重新下载并解压完整目录，再用原规则自测。此工具不提供刷写固件、配对或恢复出厂设置。</p>
 <a href="../">返回配置工具</a>　<a href="../LICENSE">项目许可</a>　<a href="../THIRD-PARTY.txt">第三方许可</a>
 </section>
@@ -166,7 +168,8 @@ li::marker { color: var(--accent); font-weight: 600; }
 <ol>
 <li><strong>Live apply writes to keyboard flash.</strong> It is on by default for a new, verified wired v1.66 session. Connecting and toggling the switch do not write. Export the original first. Turn Live apply off to stage edits and use Apply all. The browser remembers manual mode separately for USB and simulation.</li>
 <li>Select a physical key, then an output. Supported remaps and native lighting controls apply after a pause. Wait for verified readback, then use <strong>Undo last apply</strong> to restore the previous settings and verify again. If verification fails, reconnect and read before making another change.</li>
-<li>Connect the 2.4 GHz receiver with an awake v1.66 keyboard. Under Key assignment choose the layout and layer, then select <strong>Read layer</strong>. Check the source and time. The highlighted keys show differences from your local draft. Use Prev or Next and compare the two outputs. Copy only a supported key, or locate it for editing. Undo is available. The initial snapshot is read-only. For a single verified receiver select <strong>Enable wireless editing</strong>. Change one reversible Windows base key or shortcut, or adjust brightness when effect 8 is active and lit. Wait for verified readback before undoing. Other layers and macros are local placeholders. Use a wired read for full backups.</li>
+<li>Connect the 2.4 GHz receiver with an awake v1.66 keyboard. Under Key assignment choose the layout and layer, then select <strong>Read layer</strong>. Check the source and time. The highlighted keys show differences from your local draft. Use Prev or Next and compare the two outputs. Copy only a supported key, or locate it for editing. Undo is available. The initial snapshot is read-only. For a single verified receiver select <strong>Enable wireless editing</strong>. Edit one Windows base key or allowed shortcut at a time. With Fn lock off, the Windows Fn layer accepts 39 plain characters on both sides (letters except N and M, digits 5–9 and 0, and nine punctuation keys). Fn+1 through Fn+4 and special functions remain protected. Wait for verified readback before undoing. Unread layers and macros are local placeholders. Use a wired read for full backups.</li>
+<li>With the backlight on, switch among nine native effects without copying their levels. Seven effects allow speed changes. Ripple also allows brightness changes. The idle timer turns off the backlight only. Apply and verify each change separately. Hardware checks covered Ripple ↔ Sine Wave, Ripple speed, the backlight timer and the Fn right bracket. Extended reads timed out during the speed, timer and Fn checks. After restoring the Fn mapping, a separate read-only check confirmed all 247 original records twice. No writes were repeated. Other eligible values were tested offline using the same record formats.</li>
 <li>Bluetooth battery checks require a compatible browser and an already paired Flow84-L@Lofree. Cancel pairing prompts. Bluetooth configuration writes are unavailable.</li>
 <li>Switching layers, refreshing status, leaving this tab or losing the connection clears the comparison. If a reply is late or invalid, wake the keyboard, check the connection and read again manually.</li>
 <li>Select a physical key and choose <strong>Record shortcut</strong>. Hold a modifier and press one key within ten seconds. Esc, Stop recording or loss of focus ends capture. Use manual controls for system shortcuts that may run or be intercepted. In Live apply, a valid, conflict-free recording or final output selection can be written automatically. Modifiers alone never trigger a write. In manual mode, review and select <strong>Confirm in draft</strong>.</li>
