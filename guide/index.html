@@ -11,13 +11,13 @@
 * { box-sizing: border-box; }
 :root {
   color-scheme: dark;
-  --bg: #151719; --surface: #202325; --text: #f0f2f3; --secondary: #bbc1c5;
-  --line: #383e41; --accent: #86e7c7; --soft: #223e37; --key: #303438;
+  --bg: #232426; --surface: #2d2e30; --text: #f5f2ec; --secondary: #bebbb4;
+  --line: #454648; --accent: #f1c792; --soft: #473b30; --key: #393a3b;
 }
 :root:has(#light-theme:checked) {
   color-scheme: light;
-  --bg: #f1f3f4; --surface: #fff; --text: #1e2529; --secondary: #566168;
-  --line: #d9dfe1; --accent: #06654f; --soft: #dbf2ea; --key: #e9edef;
+  --bg: #efeeeb; --surface: #fcfbf8; --text: #292927; --secondary: #60605d;
+  --line: #d9d7d1; --accent: #804518; --soft: #f4e5d2; --key: #edece8;
 }
 .theme { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; cursor: pointer; color: var(--secondary); }
 .theme input { width: 17px; height: 17px; margin: 0; accent-color: var(--accent); }
@@ -37,15 +37,26 @@ h1 { margin: 22px 0 0; font-size: clamp(24px,3vw,34px); }
 h2 { font-size: clamp(20px,2vw,24px); margin-top: 0; }
 h3 { margin-top: 26px; font-size: 18px; }
 main { display: grid; grid-template-columns: 200px minmax(0,1fr); gap: 32px; align-items: start; }
-nav { position: sticky; top: 24px; display: grid; gap: 3px; }
+nav { position: sticky; top: 24px; max-height: calc(100dvh - 48px); overflow-y: auto; display: grid; gap: 3px; }
 nav a { text-decoration: none; color: var(--secondary); border-radius: 9px; padding: 7px 12px; font-size: 14px; }
-nav a:hover,nav a:focus { background: var(--soft); color: var(--accent); }
-article { background: var(--surface); border-radius: 12px; padding: 0 clamp(18px,3.5vw,40px); border: 1px solid var(--line); }
+main:has(#live:target) nav a[href="#live"],
+main:has(#connect:target) nav a[href="#connect"],
+main:has(#usb:target) nav a[href="#usb"],
+main:has(#map:target) nav a[href="#map"],
+main:has(#apps:target) nav a[href="#apps"],
+main:has(#light:target) nav a[href="#light"],
+main:has(#restore:target) nav a[href="#restore"],
+main:has(#privacy:target) nav a[href="#privacy"],
+main:has(#updates:target) nav a[href="#updates"],
+main:has(#english:target) nav a[href="#english"],
+nav a:hover,nav a:focus-visible { background: var(--soft); color: var(--accent); }
+article { min-width: 0; box-shadow: 0 2px 5px #00000009; background: var(--surface); border-radius: 12px; padding: 0 clamp(18px,3.5vw,40px); border: 1px solid var(--line); }
 section { padding: 32px 0; scroll-margin-top: 12px; overflow-wrap: anywhere; }
 section+section { border-top: 1px solid var(--line); }
 figure { margin: 22px 0 0; }
 img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; }
 figcaption { margin-top: 7px; }
+kbd { border: 1px solid var(--line); box-shadow: 0 1px var(--line); }
 code,kbd { font: .93em Consolas,monospace; background: var(--key); border-radius: 5px; padding: 2px 5px; }
 ol,ul { padding-left: 22px; }
 li { margin: .65em 0; padding-left: 4px; }
@@ -54,8 +65,8 @@ li::marker { color: var(--accent); font-weight: 600; }
 @media(max-width:800px) {
   main { grid-template-columns: minmax(0,1fr); gap: 16px; }
   main,header div { padding-block: 18px; }
-  nav { display: flex; flex-wrap: wrap; position: static; gap: 4px 12px; }
-  nav a { padding: 4px; }
+  nav { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); position: static; gap: 4px 8px; max-height: none; }
+  nav a { padding: 6px 8px; line-height: 1.55; }
   section { padding: 20px 0; }
   .tip { padding: 12px; }
 }
@@ -111,6 +122,7 @@ li::marker { color: var(--accent); font-weight: 600; }
 </section>
 <section id="map">
 <h2>录入或点选组合快捷键</h2>
+<p>按键映射页保留键帽上的原始字符。先在实体键盘上选要改的键，再在目标键盘上选输出。例如把 <kbd>A</kbd> 改成 <kbd>B</kbd>，实体键仍标着 A，另行显示 B。要确认组合键的完整内容，请查看所选键的映射信息。</p>
 <ol>
 <li>点实体键盘上的 F8，或点“按键定位”后按 F8。定位用于选择要改的键。遇到 Fn、Esc 或已被重映射的键，请直接点选。</li>
 <li>点“录入快捷键”，保持按钮聚焦，在 10 秒内按住修饰键，再按一个输出键。例如 <kbd>左 Ctrl + 左 Shift + S</kbd>。识别完整组合后自动停止。即时应用开启时，无冲突且符合条件的组合会在停手后写入。</li>
@@ -160,6 +172,8 @@ li::marker { color: var(--accent); font-weight: 600; }
 </section>
 <section id="updates">
 <h2>此版更新</h2>
+<p>映射、灯光、设备和按键测试采用同一套灰色 84 键布局。键帽上的符号帮助定位实体键，灯光预览用白光表现字符透光。界面支持深浅两种主题。本次使用模拟设备验证，未扩展硬件写入范围。</p>
+<h3>此前的连接与应用规则更新</h3>
 <p>导航随连接方式切换。即时应用和核验结果按页面与层级显示。蓝牙电量与接收器快照分别标明读取时间。应用规则使用独立草稿，无线编辑时也能管理。硬件写入范围和 Windows 助手保持不变。本次改动使用模拟设备验证。</p>
 <h3>此前的无线功能验证</h3>
 <p>2.4 GHz 接收器新增灯效切换、速度、自动熄灯与 Fn 层单键编辑，均可即时应用、手动应用或撤销上次应用。在 v1.66 实机上分别验证了涟漪与正弦波切换、涟漪调速、自动熄灯计时和 Windows Fn 层右方括号改键。每项均恢复原值并双读核对。速度、计时和 Fn 改键的扩展读取曾超时。Fn 恢复后首次全量核对中断，另开只读会话分段双读全部 247 条记录，均与备份一致。没有重复写入。其余选项通过相同记录格式的离线测试，未逐项写入实机。验证覆盖配置记录，未测试实际按键输出或长时间熄灯行为。蓝牙仍只读电量。Windows 助手不变。</p>
@@ -168,7 +182,7 @@ li::marker { color: var(--accent); font-weight: 600; }
 </section>
 <section id="english" lang="en">
 <h2>Quick start and updates</h2>
-<p>Use desktop Chrome or Edge. Check the site before connecting. Sites under the same origin share permissions and local storage. All illustrations use simulated devices.</p>
+<p>Use desktop Chrome or Edge. Check the site before connecting. Sites under the same origin share permissions and local storage. All illustrations use simulated devices. The physical key keeps its printed legend. Select it to inspect the full assignment, then pick an output on the target keyboard.</p>
 <ol>
 <li><strong>Live apply writes to keyboard flash.</strong> It is on by default for a new, verified wired v1.66 session. Connecting and toggling the switch do not write. Export the original first. Turn Live apply off to stage edits and use Apply all. The browser remembers manual mode separately for USB and simulation.</li>
 <li>Select a physical key, then an output. Supported remaps and native lighting controls apply after a pause. Wait for verified readback, then use <strong>Undo last apply</strong> to restore the previous settings and verify again. If verification fails, reconnect and read before making another change.</li>
